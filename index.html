@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MK Taxameter & Service AB | Modern Demo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --accent: #22c55e;
+      --accent-dark: #16a34a;
+      --bg: #0a0a0a;
+      --card: #111111;
+    }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: #e5e5e5; }
+    .logo-text { font-family: 'Orbitron', sans-serif; }
+    .gradient-text {
+      background: linear-gradient(90deg, #22c55e, #4ade80, #86efac);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-bg {
+      background: radial-gradient(ellipse at top, #14532d 0%, #0a0a0a 70%);
+    }
+    .btn-glow {
+      box-shadow: 0 0 20px rgba(34, 197, 94, 0.4);
+      transition: all 0.3s ease;
+    }
+    .btn-glow:hover {
+      box-shadow: 0 0 30px rgba(34, 197, 94, 0.7);
+      transform: translateY(-2px);
+    }
+    .card-hover {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .card-hover:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(34, 197, 94, 0.15);
+    }
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeInUp 0.8s ease forwards;
+    }
+    @keyframes fadeInUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+    .mobile-menu { transform: translateX(100%); transition: transform 0.3s ease; }
+    .mobile-menu.open { transform: translateX(0); }
+    .pulse-dot {
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="overflow-x-hidden">
+  <!-- Navigation -->
+  <nav class="fixed top-0 w-full z-50 bg-black/80 backdrop-blur-md border-b border-green-900/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-gradient-to-br from-green-400 to-green-600 rounded-lg flex items-center justify-center font-bold text-black logo-text text-lg">MK</div>
+          <span class="font-semibold text-lg hidden sm:block">Taxameter & Service</span>
+        </div>
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#hem" class="nav-link text-sm font-medium hover:text-green-400">Hem</a>
+          <a href="#tjanster" class="nav-link text-sm font-medium hover:text-green-400">Tjänster</a>
+          <a href="#priser" class="nav-link text-sm font-medium hover:text-green-400">Priser</a>
+          <a href="#boka" class="nav-link text-sm font-medium hover:text-green-400">Boka</a>
+          <a href="#kontakt" class="nav-link text-sm font-medium hover:text-green-400">Kontakt</a>
+          <a href="#boka" class="bg-green-500 hover:bg-green-400 text-black font-semibold px-5 py-2 rounded-full text-sm btn-glow">Boka tid</a>
+        </div>
+        <button id="menuBtn" class="md:hidden text-2xl">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 h-full w-72 bg-black/95 backdrop-blur-xl z-50 p-6 md:hidden border-l border-green-900/50">
+    <button id="closeMenu" class="absolute top-4 right-4 text-2xl"><i class="fas fa-times"></i></button>
+    <div class="mt-16 flex flex-col gap-6 text-lg">
+      <a href="#hem" class="hover:text-green-400" onclick="closeMobile()">Hem</a>
+      <a href="#tjanster" class="hover:text-green-400" onclick="closeMobile()">Tjänster</a>
+      <a href="#priser" class="hover:text-green-400" onclick="closeMobile()">Priser</a>
+      <a href="#boka" class="hover:text-green-400" onclick="closeMobile()">Boka</a>
+      <a href="#kontakt" class="hover:text-green-400" onclick="closeMobile()">Kontakt</a>
+      <a href="#boka" class="bg-green-500 text-black font-semibold px-6 py-3 rounded-full text-center mt-4" onclick="closeMobile()">Boka tid</a>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <section id="hem" class="hero-bg min-h-screen flex items-center pt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div class="text-center">
+        <div class="inline-flex items-center gap-2 bg-green-500/10 border border-green-500/30 text-green-400 px-4 py-1 rounded-full text-sm mb-6 fade-in">
+          <span class="w-2 h-2 bg-green-400 rounded-full pulse-dot"></span>
+          SWEDAC Ackrediterade
+        </div>
+        <h1 class="text-5xl sm:text-6xl md:text-7xl font-extrabold mb-6 fade-in delay-1">
+          Välkommen till <span class="gradient-text">MK</span>
+        </h1>
+        <p class="text-xl sm:text-2xl text-gray-300 max-w-2xl mx-auto mb-10 fade-in delay-2">
+          Professionell taxameterinstallation, besiktning och service i Södertälje & Upplands Väsby
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center fade-in delay-3">
+          <a href="#boka" class="bg-green-500 hover:bg-green-400 text-black font-bold px-8 py-4 rounded-full text-lg btn-glow">Boka Södertälje</a>
+          <a href="#boka" class="bg-white/10 hover:bg-white/20 border border-white/20 font-bold px-8 py-4 rounded-full text-lg transition">Boka Upplands Väsby</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About / Intro -->
+  <section class="py-20 bg-black">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="text-4xl font-bold mb-6">Din kompletta partner för <span class="text-green-400">taxameter</span></h2>
+          <p class="text-gray-400 text-lg leading-relaxed mb-6">
+            På MK Taxameter & Service AB är det vår hängivenhet som skiljer oss från andra. Vi är SWEDAC-ackrediterade för taxameterinstallationer och besiktningar. Våra erfarna mekaniker och installatörer levererar högsta tekniska expertis.
+          </p>
+          <p class="text-gray-400 text-lg leading-relaxed">
+            Utöver taxiutrustning erbjuder vi bilreparationer, service, tvätt och däckbyten. Vi arbetar med Halda, Megtax och Digitax – för både friåkare och Cabonline.
+          </p>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="bg-gradient-to-br from-green-900/40 to-black p-6 rounded-2xl border border-green-500/20 card-hover">
+            <i class="fas fa-certificate text-3xl text-green-400 mb-4"></i>
+            <h3 class="font-semibold text-lg">SWEDAC Ackrediterade</h3>
+          </div>
+          <div class="bg-gradient-to-br from-green-900/40 to-black p-6 rounded-2xl border border-green-500/20 card-hover">
+            <i class="fas fa-tools text-3xl text-green-400 mb-4"></i>
+            <h3 class="font-semibold text-lg">Erfarna Mekaniker</h3>
+          </div>
+          <div class="bg-gradient-to-br from-green-900/40 to-black p-6 rounded-2xl border border-green-500/20 card-hover">
+            <i class="fas fa-map-marker-alt text-3xl text-green-400 mb-4"></i>
+            <h3 class="font-semibold text-lg">2 Verkstäder</h3>
+          </div>
+          <div class="bg-gradient-to-br from-green-900/40 to-black p-6 rounded-2xl border border-green-500/20 card-hover">
+            <i class="fas fa-shield-alt text-3xl text-green-400 mb-4"></i>
+            <h3 class="font-semibold text-lg">Kvalitet & Säkerhet</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="tjanster" class="py-20 bg-[#0a0a0a]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-4xl font-bold text-center mb-4">Våra Tjänster</h2>
+      <p class="text-gray-400 text-center mb-12 max-w-xl mx-auto">Allt från montering och besiktning till alkolås och skolskyltar</p>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-[#111] p-8 rounded-2xl border border-white/5 card-hover">
+          <div class="w-14 h-14 bg-green-500/20 rounded-xl flex items-center justify-center mb-6">
+            <i class="fas fa-tachometer-alt text-2xl text-green-400"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3">Taxameter Montering</h3>
+          <p class="text-gray-400">Professionell installation av Halda, Megtax och Digitax.</p>
+        </div>
+        <div class="bg-[#111] p-8 rounded-2xl border border-white/5 card-hover">
+          <div class="w-14 h-14 bg-green-500/20 rounded-xl flex items-center justify-center mb-6">
+            <i class="fas fa-search text-2xl text-green-400"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3">Årlig Besiktning</h3>
+          <p class="text-gray-400">SWEDAC-ackrediterad taxameterbesiktning.</p>
+        </div>
+        <div class="bg-[#111] p-8 rounded-2xl border border-white/5 card-hover">
+          <div class="w-14 h-14 bg-green-500/20 rounded-xl flex items-center justify-center mb-6">
+            <i class="fas fa-wine-bottle text-2xl text-green-400"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3">Alkolås</h3>
+          <p class="text-gray-400">Installation och kalibrering av Dräger alkolås.</p>
+        </div>
+        <div class="bg-[#111] p-8 rounded-2xl border border-white/5 card-hover">
+          <div class="w-14 h-14 bg-green-500/20 rounded-xl flex items-center justify-center mb-6">
+            <i class="fas fa-sign text-2xl text-green-400"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3">Skolskylt</h3>
+          <p class="text-gray-400">Montering av skolskyltar för taxi.</p>
+        </div>
+        <div class="bg-[#111] p-8 rounded-2xl border border-white/5 card-hover">
+          <div class="w-14 h-14 bg-green-500/20 rounded-xl flex items-center justify-center mb-6">
+            <i class="fas fa-car text-2xl text-green-400"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3">Bilservice</h3>
+          <p class="text-gray-400">Service, däckbyten, tvätt och reparationer.</p>
+        </div>
+        <div class="bg-[#111] p-8 rounded-2xl border border-white/5 card-hover">
+          <div class="w-14 h-14 bg-green-500/20 rounded-xl flex items-center justify-center mb-6">
+            <i class="fas fa-plug text-2xl text-green-400"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3">CAN-bus & Mer</h3>
+          <p class="text-gray-400">Moduler, dekaler och anpassad utrustning.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Prices -->
+  <section id="priser" class="py-20 bg-black">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-4xl font-bold text-center mb-12">Priser</h2>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-gradient-to-b from-green-900/20 to-transparent border border-green-500/30 rounded-2xl p-6 text-center card-hover">
+          <h3 class="text-xl font-semibold mb-2">Taxameter Montering</h3>
+          <p class="text-3xl font-bold text-green-400 mb-1">från 5 000 kr</p>
+          <p class="text-sm text-gray-400">ex moms</p>
+        </div>
+        <div class="bg-gradient-to-b from-green-900/20 to-transparent border border-green-500/30 rounded-2xl p-6 text-center card-hover">
+          <h3 class="text-xl font-semibold mb-2">Årlig Besiktning</h3>
+          <p class="text-3xl font-bold text-green-400 mb-1">1 000 kr</p>
+          <p class="text-sm text-gray-400">ex moms</p>
+        </div>
+        <div class="bg-gradient-to-b from-green-900/20 to-transparent border border-green-500/30 rounded-2xl p-6 text-center card-hover">
+          <h3 class="text-xl font-semibold mb-2">Alkolås Kalibrering</h3>
+          <p class="text-3xl font-bold text-green-400 mb-1">595 kr</p>
+          <p class="text-sm text-gray-400">ex moms</p>
+        </div>
+        <div class="bg-gradient-to-b from-green-900/20 to-transparent border border-green-500/30 rounded-2xl p-6 text-center card-hover">
+          <h3 class="text-xl font-semibold mb-2">Taxameter Demontering</h3>
+          <p class="text-3xl font-bold text-green-400 mb-1">1 100 kr</p>
+          <p class="text-sm text-gray-400">ex moms</p>
+        </div>
+        <div class="bg-gradient-to-b from-green-900/20 to-transparent border border-green-500/30 rounded-2xl p-6 text-center card-hover">
+          <h3 class="text-xl font-semibold mb-2">Prisdekaler + Programmering</h3>
+          <p class="text-3xl font-bold text-green-400 mb-1">440 kr</p>
+          <p class="text-sm text-gray-400">ex moms</p>
+        </div>
+        <div class="bg-gradient-to-b from-green-900/20 to-transparent border border-green-500/30 rounded-2xl p-6 text-center card-hover">
+          <h3 class="text-xl font-semibold mb-2">Taklampa inkl montage</h3>
+          <p class="text-3xl font-bold text-green-400 mb-1">1 120 kr</p>
+          <p class="text-sm text-gray-400">ex moms</p>
+        </div>
+      </div>
+      <p class="text-center text-gray-500 mt-8 text-sm">Priser kan variera. Kontakta oss för exakt offert.</p>
+    </div>
+  </section>
+
+  <!-- Booking -->
+  <section id="boka" class="py-20 bg-[#0a0a0a]">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-4xl font-bold mb-4">Boka tid för årlig besiktning</h2>
+      <p class="text-gray-400 mb-10">Välj din verkstad och boka online enkelt och smidigt</p>
+      <div class="grid sm:grid-cols-2 gap-6">
+        <div class="bg-green-500 rounded-3xl p-8 text-black card-hover">
+          <h3 class="text-2xl font-bold mb-2">Södertälje</h3>
+          <p class="mb-6 opacity-80">Klastorpsslingan 10</p>
+          <a href="https://www.mktaxameter.com/book-online" target="_blank" class="inline-block bg-black text-white font-semibold px-8 py-3 rounded-full hover:bg-gray-900 transition">Tryck här för bokning</a>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-3xl p-8 card-hover">
+          <h3 class="text-2xl font-bold mb-2 text-white">Upplands Väsby</h3>
+          <p class="mb-6 text-gray-400">Sandavägen 1</p>
+          <a href="https://www.mktaxameter.com/book-online" target="_blank" class="inline-block bg-green-500 text-black font-semibold px-8 py-3 rounded-full hover:bg-green-400 transition">Tryck här för bokning</a>
+        </div>
+      </div>
+      <p class="mt-8 text-sm text-gray-500">Även tillgängligt hos Cabonline i Solna (endast Cabonline)</p>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="kontakt" class="py-20 bg-black">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-4xl font-bold text-center mb-12">Kontakta oss</h2>
+      <div class="grid md:grid-cols-2 gap-12">
+        <div class="space-y-6">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 bg-green-500/20 rounded-xl flex items-center justify-center flex-shrink-0">
+              <i class="fas fa-phone text-green-400"></i>
+            </div>
+            <div>
+              <h3 class="font-semibold">Telefon</h3>
+              <a href="tel:0851254848" class="text-green-400 text-lg">08-512 548 48</a>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 bg-green-500/20 rounded-xl flex items-center justify-center flex-shrink-0">
+              <i class="fas fa-envelope text-green-400"></i>
+            </div>
+            <div>
+              <h3 class="font-semibold">E-post</h3>
+              <a href="mailto:info@mktaxameter.com" class="text-green-400">info@mktaxameter.com</a>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 bg-green-500/20 rounded-xl flex items-center justify-center flex-shrink-0">
+              <i class="fas fa-map-marker-alt text-green-400"></i>
+            </div>
+            <div>
+              <h3 class="font-semibold">Södertälje</h3>
+              <p class="text-gray-400">Klastorpsslingan 10, 152 42 Södertälje</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 bg-green-500/20 rounded-xl flex items-center justify-center flex-shrink-0">
+              <i class="fas fa-map-marker-alt text-green-400"></i>
+            </div>
+            <div>
+              <h3 class="font-semibold">Upplands Väsby</h3>
+              <p class="text-gray-400">Sandavägen 1, 194 52 Upplands Väsby</p>
+            </div>
+          </div>
+          <div class="pt-4">
+            <p class="text-sm text-gray-500">Öppettider: Mån–Fre 08–17 | Lör–Sön Stängt</p>
+          </div>
+        </div>
+        <div class="bg-[#111] p-8 rounded-2xl border border-white/5">
+          <h3 class="text-xl font-semibold mb-6">Skicka meddelande</h3>
+          <form class="space-y-4" onsubmit="event.preventDefault(); alert('Tack för ditt meddelande! (Demo)');">
+            <input type="text" placeholder="Namn" class="w-full bg-black border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-green-500" required>
+            <input type="email" placeholder="E-post" class="w-full bg-black border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-green-500" required>
+            <textarea placeholder="Meddelande" rows="4" class="w-full bg-black border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-green-500" required></textarea>
+            <button type="submit" class="w-full bg-green-500 hover:bg-green-400 text-black font-semibold py-3 rounded-xl transition btn-glow">Skicka</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-black border-t border-white/5 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="flex justify-center items-center gap-3 mb-4">
+        <div class="w-8 h-8 bg-gradient-to-br from-green-400 to-green-600 rounded-lg flex items-center justify-center font-bold text-black logo-text text-sm">MK</div>
+        <span class="font-semibold">MK Taxameter & Service AB</span>
+      </div>
+      <p class="text-gray-500 text-sm mb-4">© 2025 MK Taxameter & Service AB. Alla rättigheter förbehållna.</p>
+      <p class="text-xs text-gray-600">Detta är en moderniserad demo-hemsida skapad för presentationsändamål.</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const closeMenu = document.getElementById('closeMenu');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    menuBtn.addEventListener('click', () => mobileMenu.classList.add('open'));
+    closeMenu.addEventListener('click', () => mobileMenu.classList.remove('open'));
+
+    function closeMobile() {
+      mobileMenu.classList.remove('open');
+    }
+
+    // Simple scroll fade for elements (optional enhancement)
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.card-hover, section > div').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
