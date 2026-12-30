@@ -6,38 +6,42 @@
   <title>MK Taxameter & Service AB | Modern Demo</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --accent: #22c55e;
       --accent-dark: #16a34a;
-      --bg: #0a0a0a;
-      --card: #111111;
+      --bg: #0f0f0f;
+      --card: #1a1a1a;
     }
     body { font-family: 'Inter', sans-serif; background: var(--bg); color: #e5e5e5; }
-    .logo-text { font-family: 'Orbitron', sans-serif; }
+    .logo-text { font-family: 'Inter', sans-serif; font-weight: 800; letter-spacing: -0.5px; }
     .gradient-text {
-      background: linear-gradient(90deg, #22c55e, #4ade80, #86efac);
+      background: linear-gradient(90deg, #16a34a, #22c55e);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
     .hero-bg {
-      background: radial-gradient(ellipse at top, #14532d 0%, #0a0a0a 70%);
+      background: #0f0f0f;
+      background-image: 
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(34, 197, 94, 0.08), transparent),
+        linear-gradient(to bottom, #0f0f0f, #0a0a0a);
     }
     .btn-glow {
-      box-shadow: 0 0 20px rgba(34, 197, 94, 0.4);
+      box-shadow: 0 4px 14px rgba(34, 197, 94, 0.25);
       transition: all 0.3s ease;
     }
     .btn-glow:hover {
-      box-shadow: 0 0 30px rgba(34, 197, 94, 0.7);
-      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(34, 197, 94, 0.35);
+      transform: translateY(-1px);
     }
     .card-hover {
       transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
     .card-hover:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 20px 40px rgba(34, 197, 94, 0.15);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+      border-color: rgba(34, 197, 94, 0.2);
     }
     .fade-in {
       opacity: 0;
@@ -77,7 +81,7 @@
 </head>
 <body class="overflow-x-hidden">
   <!-- Navigation -->
-  <nav class="fixed top-0 w-full z-50 bg-black/80 backdrop-blur-md border-b border-green-900/30">
+  <nav class="fixed top-0 w-full z-50 bg-[#0f0f0f]/90 backdrop-blur-md border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex justify-between items-center h-16">
         <div class="flex items-center gap-3">
